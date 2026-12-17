@@ -1,0 +1,28 @@
+/* Simplified view: one Nolan level per code (all / some / none / not assessed). */
+.lvl { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+.lvl-all { background: #0E7E87; color: #fff; }
+.lvl-some { background: #7FBFC4; color: #0b2b2e; }
+.lvl-none { background: #E41E7C; color: #fff; }
+.lvl-unassessed { background: #E6E9EF; color: #3d4556; }
+.net-row { grid-template-columns: 1.6fr 0.6fr 0.5fr; }
+.net-source { display: block; font-size: 0.85rem; margin-top: 2px; }
+.sbar { display: flex; height: 18px; width: 100%; background: #f1f3f8; }
+.sbar span { display: block; height: 100%; font-size: 0.72rem; line-height: 18px; color: #fff; text-align: center; overflow: hidden; }
+.sbar.mini { height: 10px; width: 140px; display: inline-flex; vertical-align: middle; }
+.own-sector { display: grid; gap: 6px; }
+.sector-row { display: grid; grid-template-columns: 15rem 1fr 3.5rem; align-items: center; gap: 12px; background: none; border: 0; padding: 3px 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sector-row:hover .sr-name, .sector-row:focus-visible .sr-name { text-decoration: underline; }
+.sr-name { font-size: 0.92rem; }
+.sr-bar { display: block; min-width: 4px; }
+.sr-n { font-variant-numeric: tabular-nums; font-size: 0.9rem; text-align: right; }
+.lvl-key { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.85rem; }
+.lvl-key i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; }
+.own-levels { display: grid; gap: 10px; margin-top: 6px; }
+.lv-row { display: grid; grid-template-columns: 10.5rem 1fr 3rem; align-items: center; gap: 10px; font-size: 0.92rem; }
+.lv-track { display: block; height: 16px; background: #f1f3f8; }
+.lv-track span { display: block; height: 100%; }
+.lv-n { text-align: right; font-variant-numeric: tabular-nums; }
+.d-nolan-head .lvl { margin: 0 4px; }
+@media (max-width: 640px) { .sector-row { grid-template-columns: 8rem 1fr 3rem; } .own-sector .sbar span { font-size: 0; } .net-row { grid-template-columns: 1fr; gap: 6px; } }
+.net-sect summary { display: flex; align-items: center; gap: 12px; }
+.net-sect summary .sbar.mini { margin-left: auto; width: 220px; }

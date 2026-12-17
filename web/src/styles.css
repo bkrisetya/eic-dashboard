@@ -1,0 +1,209 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file.
+ * - Never @import a remote URL. This design uses system fonts only.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+
+/*
+ * Design system: public-sector report (GOV.UK / ONS restraint).
+ * Light theme only. One accent. No shadows, gradients or rounded cards.
+ * The palette is fixed by the brief, so the tokens hold its exact hex values.
+ */
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-link-hover: var(--link-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--foreground);
+  --color-ring: var(--foreground);
+  --color-series-shared: var(--series-shared);
+  --color-series-own: var(--series-own);
+  --color-series-none: var(--series-none);
+  --color-series-unchecked: var(--series-unchecked);
+  --color-nolan-all: var(--nolan-all);
+  --color-nolan-some: var(--nolan-some);
+  --color-nolan-none: var(--nolan-none);
+  --color-nolan-unmarked: var(--nolan-unmarked);
+  --color-shade-1: var(--shade-1);
+  --color-shade-2: var(--shade-2);
+  --color-shade-3: var(--shade-3);
+  --color-shade-4: var(--shade-4);
+  --color-shade-5: var(--shade-5);
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0b0c0c;
+  --primary: #1d70b8; /* the one accent: links and the 'shared' series */
+  --primary-foreground: #ffffff;
+  --link-hover: #003078;
+  --muted: #f3f2f1;
+  --muted-foreground: #505a5f; /* secondary text, AA on white */
+  --border: #b1b4b6;
+  --series-shared: #1d70b8;
+  --series-own: #00703c;
+  --series-none: #6f777b;
+  --series-unchecked: #b1b4b6;
+  /* Nolan coverage of a code */
+  --nolan-all: #1d70b8;
+  --nolan-some: #6fa8d6;
+  --nolan-none: #d4351c;
+  --nolan-unmarked: #b1b4b6;
+  /* Blue shades that tell shared codes apart in the treemap */
+  --shade-1: #1d70b8;
+  --shade-2: #003078;
+  --shade-3: #5694ca;
+  --shade-4: #8eb8dc;
+  --shade-5: #bbd4ea;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+    text-decoration-thickness: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 0.5rem;
+  }
+
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.625rem 1rem 0.625rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+
+  thead th {
+    border-bottom: 2px solid var(--color-foreground);
+    font-weight: 700;
+    vertical-align: bottom;
+  }
+
+  tbody th {
+    font-weight: 400;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* Right-aligned figure in a table cell. */
+@utility num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Text input or select. */
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  border: 2px solid var(--color-foreground);
+  border-radius: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  padding: 0.375rem 0.5rem;
+  font: inherit;
+}
+
+/* Plain square button. */
+@utility btn {
+  display: inline-block;
+  min-height: 2.5rem;
+  border: 2px solid var(--color-foreground);
+  border-radius: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    background-color: var(--color-muted);
+  }
+  &:disabled {
+    border-color: var(--color-border);
+    color: var(--color-muted-foreground);
+    cursor: not-allowed;
+    background-color: var(--color-background);
+  }
+}
+
+/* A button that reads as a link. */
+@utility link-button {
+  color: var(--color-primary);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+  font: inherit;
+  &:hover {
+    color: var(--color-link-hover);
+    text-decoration-thickness: 3px;
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codes of conduct across UK public bodies</title>
+    <link rel="stylesheet" href="./vendor/fonts/source-sans-3.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261007f" />
+    <link rel="stylesheet" href="./simple.css?v=20261216a" />
+    <script src="./vendor/echarts.min.js?v=5.5.1" id="echarts-lib" defer></script>
+  </head>
+  <body>
+    <main class="wrap" aria-label="Codes of conduct and the Nolan principles">
+
+      <header class="hero">
+        <p class="kicker">Ethics and Integrity Commission · working dataset</p>
+        <h1>Codes of conduct across UK public bodies</h1>
+        <p class="verdict" id="verdict">Almost every public body falls under a shared code. Few write their own.</p>
+        <div class="hero-stats" id="hero-stats" role="list"></div>
+        <p class="snapshot" id="snapshot"></p>
+      </header>
+
+      <section class="net" aria-label="The safety net">
+        <h2>The safety net</h2>
+        <p class="intro">Most schools, councils, health and police bodies answer to a shared code for their nation or sector.</p>
+        <div id="net-rows" class="net-rows"></div>
+        <p class="note">Open a group to see each shared code, how many bodies it covers and whether it covers all, some or none of the seven Nolan principles. A body with its own code counts under that code instead.</p>
+      </section>
+
+      <section class="patchwork" aria-label="The patchwork">
+        <h2>The patchwork</h2>
+        <p class="intro" id="patchwork-intro"></p>
+
+        <div class="panel">
+          <h3>Where do bodies write their own code?</h3>
+          <p class="hint">Bodies with their own code, by sector, coloured by how many Nolan principles the code covers. Click a sector to list its bodies below.</p>
+          <div id="own-sector" class="own-sector"></div>
+        </div>
+
+        <div class="patch-duo">
+          <div class="panel">
+            <h3>How each body on the register is covered</h3>
+            <p class="hint" id="dist-hint"></p>
+            <div id="dist-chart" class="dist-chart" role="img" aria-label="Share of bodies by the Nolan coverage of the code that applies to them"></div>
+          </div>
+          <div class="panel">
+            <h3>Own codes and the Nolan principles</h3>
+            <p class="hint">Each body's own code is recorded as covering all, some or none of the seven principles.</p>
+            <div id="own-levels" class="own-levels"></div>
+          </div>
+        </div>
+
+        <p class="ladder-note" id="ladder-note"></p>
+      </section>
+
+      <section class="register" aria-label="The register">
+        <h2>The register</h2>
+        <p class="intro">Search any body on the register.</p>
+
+        <div class="controls">
+          <div class="ctl search-row">
+            <label for="search">Search</label>
+            <input id="search" type="search" placeholder="Type an organisation or sector&hellip;" autocomplete="off" />
+          </div>
+          <div class="filter-row">
+            <fieldset class="fgroup"><legend>Sector</legend><div class="fchecks" id="f-cat"></div></fieldset>
+            <fieldset class="fgroup"><legend>Code</legend><div class="fchecks" id="f-type"></div></fieldset>
+            <fieldset class="fgroup"><legend>Nolan principles</legend><div class="fchecks" id="f-principle"></div></fieldset>
+          </div>
+          <div class="count-row"><span class="result-count" id="result-count" aria-live="polite"></span></div>
+        </div>
+
+        <div class="grid">
+          <div class="table-wrap panel">
+            <div class="panel-head">
+              <h3>The organisations</h3>
+              <span class="legend" id="nolan-legend"></span>
+            </div>
+            <div class="table-scroll">
+              <table class="orgtable" id="orgtable">
+                <thead id="orgtable-head"></thead>
+                <tbody id="orgtable-body"></tbody>
+              </table>
+            </div>
+            <div class="pager" id="pager"></div>
+            <p class="hint" id="table-hint"></p>
+          </div>
+          <aside class="detail panel" id="detail" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p class="foot-copy" id="foot"></p>
+        <span class="report-error is-pending" id="correction-contact" aria-disabled="true">Spot an error? Correction contact pending.</span>
+      </footer>
+    </main>
+    <noscript><p class="load-error">This page needs JavaScript to load the register.</p></noscript>
+    <script src="./data-source.js?v=20261008a"></script>
+    <script src="./aggregates.js?v=20261007e"></script>
+    <script src="./charts.js?v=20260910f"></script>
+    <script src="./script.js?v=20261007f"></script>
+    <script src="./simple.js?v=20261216a"></script>
+  </body>
+</html>

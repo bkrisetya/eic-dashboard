@@ -1,0 +1,47 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Python suite
+        run: python -m unittest discover -s tests/pipeline -v
+  release:
+    # End to end from the made-up example spreadsheet: proves a fresh clone can
+    # rebuild the designs and that published files carry only what the release
+    # options allow.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - name: Setup
+        run: scripts/setup.sh
+      - name: Web app tests and type check
+        working-directory: web
+        run: bun run test && bunx tsc -p tsconfig.json --noEmit
+      - name: Example spreadsheet is up to date
+        run: .venv/bin/python scripts/make-sample-master.py --out /tmp/sample.xlsx && .venv/bin/python -c "import openpyxl,sys; r=lambda p:[[c.value for c in row] for row in openpyxl.load_workbook(p).active.iter_rows()]; sys.exit(r('/tmp/sample.xlsx')!=r('examples/sample-master.xlsx'))"
+      - name: Release, simplified dashboard, full detail
+        run: .venv/bin/python scripts/release.py examples/sample-master.xlsx --design simple --links on --bodies on --out releases/ci-simple
+      - name: Release, report with tabs, summary only, no links
+        run: .venv/bin/python scripts/release.py examples/sample-master.xlsx --design d --links off --bodies off --out releases/ci-d

@@ -1,0 +1,35 @@
+# Local operation, caches, secrets and artefacts never committed.
+runs/
+dist/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+.DS_Store
+*.bak-*
+*.bak
+*.orig
+*.tmp
+*.log
+
+# Secrets, credentials and private data stores.
+.env
+.env.*
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.db
+
+# Local evidence and release archives reviewed before distribution.
+*.zip
+
+# The register (master spreadsheets) is never committed; see examples/ for the layout.
+/data/
+
+# Web app (web/) build output and local release builds
+web/.output/
+web/.tanstack/
+web/.nitro/
+releases/

@@ -1,0 +1,20 @@
+# Frozen EIC dashboard rebuild: Python dependencies.
+#
+# Setup (needs network once):
+#   python3 -m venv .venv
+#   .venv/bin/python -m pip install -r requirements.txt
+#
+# Offline rebuild and drift check (no network needed afterwards):
+#   .venv/bin/python -m unittest discover -s tests/pipeline -v
+#   .venv/bin/python scripts/regen-eic-data.py \
+#       --source data/source/upstream-workbook-2026-09-10.xlsx \
+#       --config pipeline/config --out static/eic --check
+#
+# Supported combination: CPython 3.11 or newer with openpyxl 3.1.5 and pypdf 6.21.4
+# (verified on 3.15.2, macOS). openpyxl serves the frozen rebuild; pypdf serves
+# updater document extraction. The test suite uses stdlib unittest plus
+# openpyxl- and pypdf-built fixtures.
+# Rebuilding never contacts the network and needs no AI services.
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+pypdf==6.21.4

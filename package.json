@@ -1,0 +1,9 @@
+{
+  "name": "eic-dashboard",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Local preview server for built releases.",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  }
+}
